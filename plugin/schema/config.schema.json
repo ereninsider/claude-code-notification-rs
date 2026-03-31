@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "claude-code-notification configuration",
+  "description": "Configuration for the claude-code-notification-rs plugin.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "JSON Schema reference for editor autocompletion"
+    },
+    "ntfy": {
+      "type": "object",
+      "description": "ntfy.sh push notification backend.",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean", "default": false },
+        "topic": { "type": "string" },
+        "server": { "type": "string", "default": "https://ntfy.sh" }
+      }
+    },
+    "system_notification": {
+      "type": "object",
+      "description": "Native OS desktop notification.",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean", "default": true }
+      }
+    },
+    "sound": {
+      "type": "object",
+      "description": "Audio playback backend.",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean", "default": false },
+        "on_notification": { "type": "string" },
+        "on_stop": { "type": "string" },
+        "on_stop_failure": { "type": "string" }
+      }
+    },
+    "custom_script": {
+      "type": "object",
+      "description": "Custom script backend.",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean", "default": false },
+        "on_notification": { "type": "string" },
+        "on_stop": { "type": "string" },
+        "on_stop_failure": { "type": "string" }
+      }
+    }
+  }
+}
